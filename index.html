@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Wish Tree 🎄</title>
+<meta name="description" content="Decorate a 3D Christmas tree, share its link, and let friends hang wishes on it. Open the wishes on Christmas Day. Created by chandaz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --neon: #22d3ee; --gold: #fbbf24; --red: #fb2c4d; --mint: #34f5c5;
+    --glass: rgba(255,255,255,.06); --line: rgba(120,240,255,.22);
+  }
+  body {
+    font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(900px 520px at 15% -5%, rgba(34,211,238,.28), transparent 60%),
+      radial-gradient(900px 560px at 90% 0%, rgba(251,44,77,.20), transparent 60%),
+      radial-gradient(1100px 700px at 50% 115%, rgba(52,245,197,.16), transparent 60%),
+      linear-gradient(160deg, #04121f 0%, #06231a 52%, #030b14 100%);
+    color: #eefcff; min-height: 100vh; overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .35;
+    background-image:
+      linear-gradient(rgba(120,240,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120,240,255,.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 78%);
+  }
+  header { text-align: center; padding: 34px 16px 10px; position: relative; }
+  header h1 {
+    font-family: "Orbitron", sans-serif; font-weight: 800;
+    font-size: clamp(30px, 5.5vw, 52px); letter-spacing: 1.5px; text-transform: uppercase;
+    background: linear-gradient(90deg, #a5f3fc, #34f5c5 38%, #fde68a 68%, #fda4af);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 18px rgba(34,211,238,.35));
+  }
+  header p { opacity: .88; margin-top: 10px; line-height: 1.55; }
+  .creator {
+    display: inline-block; margin-top: 14px; padding: 7px 16px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(34,211,238,.08);
+    font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase; color: #a5f3fc;
+    box-shadow: 0 0 22px rgba(34,211,238,.18) inset, 0 0 18px rgba(34,211,238,.12);
+  }
+  .creator b { color: var(--gold); letter-spacing: 1px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 18px 16px; display: grid; gap: 18px; position: relative; }
+  .card {
+    background: linear-gradient(150deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+    border: 1px solid var(--line); border-radius: 22px; padding: 20px;
+    backdrop-filter: blur(14px); box-shadow: 0 18px 50px rgba(0,0,0,.38), 0 0 0 1px rgba(255,255,255,.02) inset;
+  }
+  .card h2 { font-family: "Orbitron", sans-serif; font-size: 17px; letter-spacing: 1.2px; margin-bottom: 12px; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  #scene { width: 100%; height: 540px; border-radius: 18px; overflow: hidden; cursor: grab; touch-action: none;
+           background: radial-gradient(600px 380px at 50% 30%, rgba(34,211,238,.16), transparent 65%),
+                       linear-gradient(#071c2b, #04140f);
+           border: 1px solid rgba(120,240,255,.16);
+           box-shadow: 0 0 42px rgba(34,211,238,.14) inset; }
+  #scene:active { cursor: grabbing; }
+  .hint { text-align: center; opacity: .75; font-size: 13px; margin-top: 9px; }
+  label { display: block; font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; opacity: .85; margin: 12px 0 5px; }
+  input, textarea, select {
+    width: 100%; padding: 12px 13px; border-radius: 13px; border: 1px solid rgba(120,240,255,.28);
+    background: rgba(2,12,22,.55); color: #eefcff; font-size: 15px; font-family: inherit; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--neon); box-shadow: 0 0 0 3px rgba(34,211,238,.18), 0 0 18px rgba(34,211,238,.16); }
+  textarea { min-height: 88px; resize: vertical; }
+  button {
+    border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 11px 18px;
+    font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; margin: 7px 6px 0 0;
+    background: linear-gradient(90deg, #e11d48, #fb2c4d); color: #fff;
+    box-shadow: 0 6px 22px rgba(251,44,77,.35); transition: transform .15s, filter .15s;
+  }
+  button:hover { filter: brightness(1.14); transform: translateY(-1px); }
+  button.gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #2a1a00; box-shadow: 0 6px 22px rgba(251,191,36,.32); }
+  button.ghost { background: rgba(34,211,238,.09); color: #cffafe; border-color: var(--line); box-shadow: none; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .swatches { display: flex; gap: 9px; flex-wrap: wrap; margin-top: 7px; }
+  .swatch { width: 36px; height: 36px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; padding: 0;
+            box-shadow: 0 0 14px rgba(255,255,255,.18); }
+  .swatch.selected { border-color: #fff; transform: scale(1.14); box-shadow: 0 0 20px rgba(255,255,255,.45); }
+  .msg { margin-top: 11px; font-size: 14px; min-height: 20px; line-height: 1.45; }
+  .msg.ok { color: #6ee7b7; } .msg.err { color: #fda4af; }
+  .sharebox { display: flex; gap: 8px; } .sharebox input { flex: 1; }
+  .wish-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+  .wish { background: linear-gradient(150deg, rgba(251,191,36,.13), rgba(34,211,238,.07));
+          border: 1px solid rgba(251,191,36,.45); border-radius: 16px; padding: 15px; }
+  .wish b { color: #fde68a; }
+  .locked { text-align: center; padding: 14px 10px 6px; font-size: 16px; line-height: 1.6; }
+  .countdown { font-family: "Orbitron", sans-serif; font-size: clamp(22px, 4vw, 32px); font-weight: 800;
+               color: var(--gold); margin-top: 10px; text-shadow: 0 0 24px rgba(251,191,36,.45); }
+  .stat-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .stat { min-width: 170px; text-align: center; padding: 16px 22px; border-radius: 18px;
+          border: 1px solid var(--line); background: rgba(34,211,238,.07);
+          box-shadow: 0 0 28px rgba(34,211,238,.12) inset; }
+  .stat .num { font-family: "Orbitron", sans-serif; font-size: 42px; font-weight: 800; color: #a5f3fc;
+               text-shadow: 0 0 26px rgba(34,211,238,.55); line-height: 1.1; }
+  .stat .lbl { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; opacity: .85; margin-top: 4px; }
+  .open-date { display: inline-block; margin-top: 12px; padding: 9px 18px; border-radius: 999px;
+               border: 1px solid rgba(251,191,36,.55); background: rgba(251,191,36,.10);
+               color: #fde68a; font-weight: 700; letter-spacing: .4px; }
+  .my-wish { display: flex; gap: 12px; align-items: flex-start; padding: 13px 14px; margin-top: 10px;
+             border-radius: 15px; border: 1px solid rgba(52,245,197,.4); background: rgba(52,245,197,.07); }
+  .my-wish .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; margin-top: 2px;
+                  box-shadow: 0 0 16px rgba(255,255,255,.35); border: 2px solid rgba(255,255,255,.65); }
+  .banner { background: rgba(251,191,36,.13); border: 1px solid rgba(251,191,36,.5);
+            border-radius: 14px; padding: 11px 15px; font-size: 14px; line-height: 1.5; }
+  .create-own {
+    display: inline-block; margin-top: 14px; padding: 13px 26px; border-radius: 999px;
+    font-family: "Orbitron", sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase; text-decoration: none; color: #2a1a00;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24, #34f5c5);
+    box-shadow: 0 8px 28px rgba(251,191,36,.4), 0 0 24px rgba(52,245,197,.25);
+    transition: transform .15s, filter .15s;
+  }
+  .create-own:hover { filter: brightness(1.1); transform: translateY(-2px); }
+  .hidden { display: none !important; }
+  footer { text-align: center; opacity: .8; padding: 26px 16px 34px; font-size: 14px; line-height: 1.8; position: relative; }
+  footer .by { font-family: "Orbitron", sans-serif; letter-spacing: 2.5px; text-transform: uppercase; font-size: 12px; color: #a5f3fc; }
+  footer .by b { color: var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎄 Christmas Wish Tree</h1>
+  <p>Decorate your 3D tree, share its link, and let your friends hang a wish on it.<br>
+     You can open all the wishes on Christmas Day 🎁</p>
+  <div class="creator">✦ Created by <b>chandaz</b> ✦</div>
+</header>
+
+<div class="wrap">
+  <div id="demoBanner" class="banner hidden">
+    ⚠️ <b>Demo mode:</b> accounts and wishes are saved only in this browser.
+    To let friends on other phones send real wishes, add your free Firebase config
+    in <code>index.html</code> — steps are in <code>README.md</code>.
+  </div>
+
+  <!-- Friend view banner -->
+  <div id="friendBanner" class="card hidden">
+    <h2 id="friendTitle">🎄 You were invited to hang a wish!</h2>
+    <p>Spin the tree, choose an ornament colour, write your wish below, and hang it on the tree.
+       <b>Only you can see your own wish</b> hanging here — other people's wishes stay hidden,
+       and the tree owner can only open all the wishes on <b>Christmas Day, 25 December</b>. 🎁</p>
+    <a class="create-own" id="createYourTreeBtn" href="#">🎄 Create your Tree</a>
+    <p style="opacity:.75;font-size:13px;margin-top:9px">Want your own tree? Create it free and share your link with your friends.</p>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2 id="treeTitle">My Christmas Tree</h2>
+      <div id="scene"></div>
+      <p class="hint">👆 Drag to rotate the tree &nbsp;•&nbsp; Scroll / pinch area buttons below to zoom</p>
+      <div class="row" style="justify-content:center">
+        <button class="ghost" id="spinBtn">▶ Auto-spin</button>
+        <button class="ghost" id="zoomInBtn">＋ Zoom in</button>
+        <button class="ghost" id="zoomOutBtn">－ Zoom out</button>
+      </div>
+    </section>
+
+    <div style="display:grid; gap:16px; align-content:start">
+      <!-- Account -->
+      <section class="card" id="authCard">
+        <h2>👤 Your account</h2>
+        <div id="authForms">
+          <label>Your name</label>
+          <input id="displayName" placeholder="e.g. Chands">
+          <label>Username</label>
+          <input id="username" placeholder="e.g. chands" autocomplete="username">
+          <label>Password / PIN</label>
+          <input id="password" type="password" placeholder="••••••" autocomplete="current-password">
+          <div class="row">
+            <button id="signupBtn">Create account</button>
+            <button class="gold" id="loginBtn">Log in</button>
+          </div>
+        </div>
+        <div id="authDone" class="hidden">
+          <p id="welcomeText"></p>
+          <button class="ghost" id="logoutBtn">Log out</button>
+        </div>
+        <p class="msg" id="authMsg"></p>
+      </section>
+
+      <!-- Decorate -->
+      <section class="card" id="decorateCard">
+        <h2>✨ Decorate your tree</h2>
+        <label>Tree name</label>
+        <input id="treeName" placeholder="e.g. Chands' Christmas Tree">
+        <label>Ornament colour — tap, then add</label>
+        <div class="swatches" id="swatches"></div>
+        <div class="row">
+          <button id="addOrnamentBtn">➕ Add ornament</button>
+          <button class="ghost" id="removeOrnamentBtn">Remove last</button>
+        </div>
+        <div class="row">
+          <button class="ghost" id="lightsBtn">💡 Lights: on</button>
+          <button class="ghost" id="garlandBtn">🎗️ Garland: on</button>
+          <button class="ghost" id="starBtn">⭐ Star: on</button>
+          <button class="ghost" id="snowBtn">❄️ Snow: on</button>
+          <button class="ghost" id="giftsBtn">🎁 Gifts: on</button>
+        </div>
+        <div class="row">
+          <button class="gold" id="saveBtn">💾 Save my tree</button>
+          <button class="ghost" id="clearBtn">Clear decorations</button>
+        </div>
+        <p class="msg" id="decorateMsg"></p>
+      </section>
+
+      <!-- Share -->
+      <section class="card" id="shareCard">
+        <h2>🔗 Share with friends</h2>
+        <p style="opacity:.85;font-size:14px">Save your tree first, then copy this link and send it to your friends.
+           They can hang a wish on your tree — no account needed for them.</p>
+        <label>Your tree link</label>
+        <div class="sharebox">
+          <input id="shareLink" readonly placeholder="Save your tree to get your link">
+          <button class="gold" id="copyBtn">Copy</button>
+        </div>
+        <p class="msg" id="shareMsg"></p>
+      </section>
+
+      <!-- Hang a wish (friend) -->
+      <section class="card hidden" id="wishCard">
+        <h2>💌 Hang your wish</h2>
+        <label>Your name</label>
+        <input id="wishFrom" placeholder="e.g. Nimal">
+        <label>Your wish</label>
+        <textarea id="wishText" maxlength="500" placeholder="Write your Christmas wish here..."></textarea>
+        <label>Ornament colour for your wish</label>
+        <div class="swatches" id="wishSwatches"></div>
+        <button id="sendWishBtn">🎄 Hang my wish on the tree</button>
+        <p class="msg" id="wishMsg"></p>
+      </section>
+
+      <!-- Friend: only my own wish -->
+      <section class="card hidden" id="myWishCard">
+        <h2>🔮 Your wish on this tree</h2>
+        <p style="opacity:.85;font-size:14px;line-height:1.55">
+          This is <b>only your wish</b> — nobody else's wishes are shown to you.
+          The tree owner will open it on <b>25 December</b>. 🎄
+        </p>
+        <div id="myWishList"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Owner wishes -->
+  <section class="card" id="myWishesCard">
+    <h2>🎁 Wishes on my tree</h2>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="num" id="wishCountBig">0</div>
+        <div class="lbl">Wishes received</div>
+      </div>
+    </div>
+    <div id="wishesLocked" class="locked">
+      🔒 <b>Your friends' wishes are locked as a surprise.</b><br>
+      You can see <b>how many</b> wishes you have received above,
+      but you can only read them on <b>Christmas Day or after</b>.
+      <div><span class="open-date">🎁 Wishes open on 25 December</span></div>
+      <div class="countdown" id="countdown"></div>
+      <p style="opacity:.8;font-size:14px;margin-top:10px">
+        <span id="wishCountLocked"></span>
+      </p>
+    </div>
+    <div id="wishesOpen" class="hidden">
+      <p id="wishCountOpen" style="opacity:.85"></p>
+      <div class="wish-grid" id="wishGrid"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="by">✦ Created by <b>chandaz</b> ✦</div>
+  Made with ❤️ for Christmas • Merry Christmas! 🎅
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+/* ============================================================
+   OPTIONAL: real sharing across phones with free Firebase.
+   Paste your Firebase web config here (see README.md).
+   Leave apiKey empty to run in local demo mode.
+   ============================================================ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAVMViAFO-L8IGVxq2TKlyiCIwgrMJm32s",
+  authDomain: "christmas-wish-tree-4b5ee.firebaseapp.com",
+  projectId: "christmas-wish-tree-4b5ee",
+  storageBucket: "christmas-wish-tree-4b5ee.firebasestorage.app",
+  messagingSenderId: "963079102627",
+  appId: "1:963079102627:web:c9dc9b6ca42fbf89ed5f16",
+  measurementId: "G-8ERW39G8P7"
+};
+const USE_FIREBASE = !!FIREBASE_CONFIG.apiKey;
+
+/* ---------------- State ---------------- */
+const COLORS = ["#e53935","#d9a441","#1e88e5","#ab47bc","#ec407a","#26a69a","#fdd835","#ffffff"];
+const DEFAULT_DESIGN = () => ({
+  treeName: "My Christmas Tree",
+  ornaments: ["#e53935","#d9a441","#1e88e5","#ec407a","#fdd835","#ab47bc",
+              "#e53935","#26a69a","#d9a441","#1e88e5","#ec407a","#ffffff"],
+  lights: true, garland: true, star: true, snow: true, gifts: true
+});
+let design = DEFAULT_DESIGN();
+let selectedColor = COLORS[0];
+let wishColor = COLORS[1];
+let currentUser = null;          // {username, displayName, treeId}
+let viewingTreeId = null;        // set when opened from a friend link
+let viewingOwnerName = "";
+
+const $ = id => document.getElementById(id);
+const slug = s => (s || "tree").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "tree";
+function setMsg(id, text, ok) {
+  const el = $(id); el.textContent = text || "";
+  el.className = "msg " + (text ? (ok ? "ok" : "err") : "");
+}
+function encodeDesign(d) {
+  return btoa(unescape(encodeURIComponent(JSON.stringify(d))));
+}
+function decodeDesign(s) {
+  try { return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch (e) { return null; }
+}
+
+/* ---------------- Local (demo) storage ---------------- */
+const LS = {
+  get(k, fallback) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch(e){ return fallback; } },
+  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+};
+function localUsers() { return LS.get("cwt_users", {}); }
+function localSaveUser(u) { const all = localUsers(); all[u.username] = u; LS.set("cwt_users", all); }
+function localWishes(treeId) { return LS.get("cwt_wishes_" + treeId, []); }
+function localAddWish(treeId, wish) {
+  const list = localWishes(treeId); list.push(wish);
+  LS.set("cwt_wishes_" + treeId, list); return list;
+}
+function simpleHash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); }
+
+/* ---------------- Firebase (optional, real sharing) ---------------- */
+let fb = null;
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    const s = document.createElement("script"); s.src = src;
+    s.onload = res; s.onerror = rej; document.head.appendChild(s);
+  });
+}
+async function initFirebase() {
+  if (!USE_FIREBASE) return null;
+  if (fb) return fb;
+  const base = "https://www.gstatic.com/firebasejs/10.12.2/";
+  await loadScript(base + "firebase-app-compat.js");
+  await loadScript(base + "firebase-auth-compat.js");
+  await loadScript(base + "firebase-firestore-compat.js");
+  firebase.initializeApp(FIREBASE_CONFIG);
+  fb = { auth: firebase.auth(), db: firebase.firestore() };
+  return fb;
+}
+const fbEmail = username => slug(username) + "@christmas-wish-tree.local";
+
+/* ---------------- 3D tree (Three.js) ---------------- */
+let scene, camera, renderer, treeGroup, ornamentGroup, lightsGroup, garlandGroup,
+    starMesh, snowPoints, giftsGroup, wishOrnamentGroup;
+let targetRotY = 0.4, rotX = 0.05, autoSpin = false, camDist = 11;
+
+function initScene() {
+  const box = $("scene");
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(45, box.clientWidth / box.clientHeight, 0.1, 100);
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(box.clientWidth, box.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  box.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  const warm = new THREE.PointLight(0xffd98a, 1.1, 40); warm.position.set(4, 6, 6); scene.add(warm);
+  const cool = new THREE.PointLight(0x9fd8ff, 0.5, 40); cool.position.set(-6, 3, -4); scene.add(cool);
+
+  treeGroup = new THREE.Group(); scene.add(treeGroup);
+
+  // Trunk + foliage cones
+  const trunk = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.32, 0.45, 1.1, 12),
+    new THREE.MeshStandardMaterial({ color: 0x6d4c2f, roughness: 0.9 }));
+  trunk.position.y = -2.6; treeGroup.add(trunk);
+
+  const greens = [0x14532d, 0x166534, 0x15803d, 0x16a34a];
+  const layers = [
+    { r: 2.5, h: 2.6, y: -1.5 }, { r: 2.0, h: 2.4, y: -0.2 },
+    { r: 1.5, h: 2.2, y: 1.05 }, { r: 0.95, h: 1.9, y: 2.2 }
+  ];
+  layers.forEach((L, i) => {
+    const cone = new THREE.Mesh(
+      new THREE.ConeGeometry(L.r, L.h, 28),
+      new THREE.MeshStandardMaterial({ color: greens[i], roughness: 0.85, flatShading: true }));
+    cone.position.y = L.y; treeGroup.add(cone);
+  });
+
+  // Snowy ground
+  const ground = new THREE.Mesh(
+    new THREE.CircleGeometry(4.2, 36),
+    new THREE.MeshStandardMaterial({ color: 0xeaf6ff, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -3.12; treeGroup.add(ground);
+
+  ornamentGroup = new THREE.Group(); treeGroup.add(ornamentGroup);
+  wishOrnamentGroup = new THREE.Group(); treeGroup.add(wishOrnamentGroup);
+  lightsGroup = new THREE.Group(); treeGroup.add(lightsGroup);
+  garlandGroup = new THREE.Group(); treeGroup.add(garlandGroup);
+  giftsGroup = new THREE.Group(); treeGroup.add(giftsGroup);
+
+  // Star topper
+  const starShape = new THREE.Shape();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? 0.42 : 0.18, a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+    const x = Math.cos(a) * r, y = Math.sin(a) * r;
+    i === 0 ? starShape.moveTo(x, y) : starShape.lineTo(x, y);
+  }
+  starShape.closePath();
+  starMesh = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(starShape, { depth: 0.12, bevelEnabled: false }),
+    new THREE.MeshStandardMaterial({ color: 0xffd54f, emissive: 0xaa7a00, emissiveIntensity: 0.55, metalness: 0.6, roughness: 0.3 }));
+  starMesh.position.set(0, 3.35, -0.06); treeGroup.add(starMesh);
+
+  // Snow particles
+  const snowGeo = new THREE.BufferGeometry();
+  const N = 700, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    pos[i*3] = (Math.random() - 0.5) * 16;
+    pos[i*3+1] = Math.random() * 11 - 3.5;
+    pos[i*3+2] = (Math.random() - 0.5) * 16;
+  }
+  snowGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  snowPoints = new THREE.Points(snowGeo,
+    new THREE.PointsMaterial({ color: 0xffffff, size: 0.07, transparent: true, opacity: 0.9 }));
+  scene.add(snowPoints);
+
+  // Drag to rotate
+  let dragging = false, lastX = 0, lastY = 0;
+  const el = renderer.domElement;
+  el.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; lastY = e.clientY; el.setPointerCapture(e.pointerId); });
+  el.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    targetRotY += (e.clientX - lastX) * 0.012;
+    rotX = Math.max(-0.25, Math.min(0.35, rotX + (e.clientY - lastY) * 0.004));
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  ["pointerup", "pointercancel"].forEach(ev => el.addEventListener(ev, () => dragging = false));
+
+  window.addEventListener("resize", () => {
+    camera.aspect = box.clientWidth / box.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(box.clientWidth, box.clientHeight);
+  });
+
+  (function animate() {
+    requestAnimationFrame(animate);
+    if (autoSpin) targetRotY += 0.008;
+    treeGroup.rotation.y += (targetRotY - treeGroup.rotation.y) * 0.08;
+    treeGroup.rotation.x += (rotX - treeGroup.rotation.x) * 0.08;
+    if (starMesh) starMesh.rotation.y += 0.02;
+    if (snowPoints && snowPoints.visible) {
+      const p = snowPoints.geometry.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        let y = p.getY(i) - 0.018;
+        if (y < -3.5) y = 7.5;
+        p.setY(i, y);
+      }
+      p.needsUpdate = true;
+    }
+    camera.position.set(0, 0.6, camDist);
+    camera.lookAt(0, 0.1, 0);
+    renderer.render(scene, camera);
+  })();
+}
+
+/* Position on the tree surface: t = 0 at bottom, 1 at top */
+function treePoint(t, angle) {
+  const y = -2.55 + t * 5.35;
+  const radius = 2.45 * (1 - t) + 0.25;
+  return new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+}
+function clearGroup(g) { while (g.children.length) g.remove(g.children[0]); }
+
+function renderDesign() {
+  if (!treeGroup) return;
+  $("treeTitle").textContent = design.treeName || "My Christmas Tree";
+
+  clearGroup(ornamentGroup);
+  design.ornaments.slice(0, 90).forEach((color, i) => {
+    const t = 0.06 + (i % 30) / 32 + Math.floor(i / 30) * 0.03;
+    const angle = i * 2.39996; // golden-angle spiral
+    const ball = new THREE.Mesh(
+      new THREE.SphereGeometry(0.14, 18, 18),
+      new THREE.MeshStandardMaterial({ color, metalness: 0.55, roughness: 0.25,
+        emissive: new THREE.Color(color), emissiveIntensity: 0.18 }));
+    ball.position.copy(treePoint(Math.min(t, 0.96), angle));
+    ornamentGroup.add(ball);
+  });
+
+  clearGroup(lightsGroup);
+  if (design.lights) {
+    const lightColors = [0xff5252, 0xffd54f, 0x69f0ae, 0x40c4ff, 0xff80ab];
+    for (let i = 0; i < 90; i++) {
+      const t = i / 90, angle = i * 0.85;
+      const bulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.055, 10, 10),
+        new THREE.MeshBasicMaterial({ color: lightColors[i % lightColors.length] }));
+      bulb.position.copy(treePoint(0.04 + t * 0.9, angle));
+      lightsGroup.add(bulb);
+    }
+  }
+
+  clearGroup(garlandGroup);
+  if (design.garland) {
+    const pts = [];
+    for (let i = 0; i <= 220; i++) {
+      const t = i / 220;
+      pts.push(treePoint(0.05 + t * 0.88, t * Math.PI * 10));
+    }
+    const tube = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 220, 0.028, 6),
+      new THREE.MeshStandardMaterial({ color: 0xd9a441, metalness: 0.7, roughness: 0.35 }));
+    garlandGroup.add(tube);
+  }
+
+  starMesh.visible = !!design.star;
+  snowPoints.visible = !!design.snow;
+
+  clearGroup(giftsGroup);
+  if (design.gifts) {
+    const giftColors = [0xc62828, 0x1565c0, 0xd9a441, 0x6a1b9a, 0x00897b];
+    giftColors.forEach((c, i) => {
+      const a = i * 1.35 + 0.5, r = 2.15 + (i % 2) * 0.55, s = 0.55 + (i % 3) * 0.14;
+      const boxMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(s, s * 0.75, s),
+        new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 }));
+      boxMesh.position.set(Math.cos(a) * r, -3.12 + s * 0.38, Math.sin(a) * r);
+      boxMesh.rotation.y = a;
+      const ribbon = new THREE.Mesh(
+        new THREE.BoxGeometry(s * 1.02, s * 0.78, s * 0.22),
+        new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.5, roughness: 0.4 }));
+      ribbon.position.copy(boxMesh.position); ribbon.rotation.y = a;
+      giftsGroup.add(boxMesh, ribbon);
+    });
+  }
+  updateToggleLabels();
+}
+
+function renderWishOrnaments(wishes) {
+  if (!wishOrnamentGroup) return;
+  clearGroup(wishOrnamentGroup);
+  wishes.slice(0, 60).forEach((w, i) => {
+    const ball = new THREE.Mesh(
+      new THREE.SphereGeometry(0.17, 18, 18),
+      new THREE.MeshStandardMaterial({ color: w.color || "#d9a441", metalness: 0.4, roughness: 0.2,
+        emissive: new THREE.Color(w.color || "#d9a441"), emissiveIntensity: 0.35 }));
+    ball.position.copy(treePoint(0.12 + (i % 24) / 30, i * 2.7 + 1.1));
+    wishOrnamentGroup.add(ball);
+  });
+}
+
+function updateToggleLabels() {
+  $("lightsBtn").textContent = "💡 Lights: " + (design.lights ? "on" : "off");
+  $("garlandBtn").textContent = "🎗️ Garland: " + (design.garland ? "on" : "off");
+  $("starBtn").textContent = "⭐ Star: " + (design.star ? "on" : "off");
+  $("snowBtn").textContent = "❄️ Snow: " + (design.snow ? "on" : "off");
+  $("giftsBtn").textContent = "🎁 Gifts: " + (design.gifts ? "on" : "off");
+}
+
+/* ---------------- Accounts + saving ---------------- */
+async function signUp() {
+  const displayName = $("displayName").value.trim();
+  const username = slug($("username").value);
+  const password = $("password").value;
+  const minPw = USE_FIREBASE ? 6 : 4;
+  if (!displayName || !username || password.length < minPw)
+    return setMsg("authMsg", "Please fill your name, username, and a password of at least " + minPw + " characters.");
+  try {
+    if (USE_FIREBASE) {
+      const { auth, db } = await initFirebase();
+      const cred = await auth.createUserWithEmailAndPassword(fbEmail(username), password);
+      const treeId = username + "-" + cred.user.uid.slice(0, 6);
+      currentUser = { username, displayName, treeId, uid: cred.user.uid };
+      design.treeName = displayName + "'s Christmas Tree";
+      await db.collection("trees").doc(treeId).set({
+        ownerUid: cred.user.uid, ownerName: displayName, design, createdAt: Date.now()
+      });
+    } else {
+      if (localUsers()[username]) return setMsg("authMsg", "That username is already taken. Try logging in.");
+      currentUser = { username, displayName, treeId: username + "-tree" };
+      design.treeName = displayName + "'s Christmas Tree";
+      localSaveUser({ ...currentUser, pin: simpleHash(password), design });
+      LS.set("cwt_session", username);
+    }
+    afterLogin("Account created. Now decorate your tree and save it! 🎄");
+  } catch (e) { setMsg("authMsg", "Could not create account: " + e.message); }
+}
+
+async function logIn() {
+  const username = slug($("username").value);
+  const password = $("password").value;
+  if (!username || !password) return setMsg("authMsg", "Enter your username and password.");
+  try {
+    if (USE_FIREBASE) {
+      const { auth, db } = await initFirebase();
+      const cred = await auth.signInWithEmailAndPassword(fbEmail(username), password);
+      const snap = await db.collection("trees").where("ownerUid", "==", cred.user.uid).limit(1).get();
+      if (snap.empty) return setMsg("authMsg", "No tree found for this account.");
+      const doc = snap.docs[0], data = doc.data();
+      currentUser = { username, displayName: data.ownerName, treeId: doc.id, uid: cred.user.uid };
+      design = { ...DEFAULT_DESIGN(), ...data.design };
+    } else {
+      const user = localUsers()[username];
+      if (!user || user.pin !== simpleHash(password))
+        return setMsg("authMsg", "Wrong username or password.");
+      currentUser = { username, displayName: user.displayName, treeId: user.treeId };
+      design = { ...DEFAULT_DESIGN(), ...(user.design || {}) };
+      LS.set("cwt_session", username);
+    }
+    afterLogin("Welcome back, " + currentUser.displayName + "! 🎄");
+  } catch (e) { setMsg("authMsg", "Could not log in: " + e.message); }
+}
+
+function afterLogin(message) {
+  $("authForms").classList.add("hidden");
+  $("authDone").classList.remove("hidden");
+  $("welcomeText").textContent = "👋 " + currentUser.displayName + " (@" + currentUser.username + ")";
+  $("treeName").value = design.treeName || "";
+  setMsg("authMsg", message, true);
+  renderDesign(); updateShareLink(); refreshMyWishes();
+}
+
+async function saveTree() {
+  if (!currentUser) return setMsg("decorateMsg", "Create an account or log in first, then save.");
+  design.treeName = $("treeName").value.trim() || design.treeName;
+  try {
+    if (USE_FIREBASE) {
+      const { db } = await initFirebase();
+      await db.collection("trees").doc(currentUser.treeId).set(
+        { ownerUid: currentUser.uid, ownerName: currentUser.displayName, design }, { merge: true });
+    } else {
+      const user = localUsers()[currentUser.username];
+      localSaveUser({ ...user, ...currentUser, design });
+    }
+    renderDesign(); updateShareLink();
+    setMsg("decorateMsg", "Saved! Copy your link below and send it to your friends 🔗", true);
+  } catch (e) { setMsg("decorateMsg", "Could not save: " + e.message); }
+}
+
+function updateShareLink() {
+  if (!currentUser) return;
+  const base = location.origin + location.pathname;
+  const link = USE_FIREBASE
+    ? base + "?tree=" + encodeURIComponent(currentUser.treeId)
+    : base + "?tree=" + encodeURIComponent(currentUser.treeId) +
+      "&owner=" + encodeURIComponent(currentUser.displayName) +
+      "&d=" + encodeDesign(design);
+  $("shareLink").value = link;
+}
+
+/* ---------------- Friend: only my own wish ---------------- */
+function myOwnWishes(treeId) { return LS.get("cwt_my_wishes_" + treeId, []); }
+function saveMyOwnWish(treeId, wish) {
+  const list = myOwnWishes(treeId); list.push(wish);
+  LS.set("cwt_my_wishes_" + treeId, list); return list;
+}
+function renderMyOwnWishes() {
+  if (!viewingTreeId) return;
+  const mine = myOwnWishes(viewingTreeId);
+  renderWishOrnaments(mine); // only my ornaments, never anyone else's
+  if (!mine.length) { $("myWishCard").classList.add("hidden"); return; }
+  $("myWishCard").classList.remove("hidden");
+  $("myWishList").innerHTML = mine.map(w =>
+    '<div class="my-wish"><span class="dot" style="background:' + escapeHtml(w.color || "#d9a441") + '"></span>' +
+    '<div><b>' + escapeHtml(w.from) + '</b>' +
+    '<p style="margin-top:4px;line-height:1.5">' + escapeHtml(w.text) + '</p>' +
+    '<p style="opacity:.7;font-size:12px;margin-top:5px">🔒 Only you can see this wish here. ' +
+    'The tree owner opens it on 25 December.</p></div></div>').join("");
+}
+
+/* ---------------- Friend: hang a wish ---------------- */
+async function sendWish() {
+  const from = $("wishFrom").value.trim();
+  const text = $("wishText").value.trim();
+  if (!viewingTreeId) return setMsg("wishMsg", "This link has no tree. Ask your friend for their tree link.");
+  if (!from || !text) return setMsg("wishMsg", "Please write your name and your wish.");
+  const wish = { from, text, color: wishColor, createdAt: Date.now() };
+  try {
+    if (USE_FIREBASE) {
+      const { db } = await initFirebase();
+      await db.collection("trees").doc(viewingTreeId).collection("wishes").add(wish);
+    } else {
+      localAddWish(viewingTreeId, wish);
+    }
+    saveMyOwnWish(viewingTreeId, wish);
+    renderMyOwnWishes();
+    $("wishText").value = "";
+    setMsg("wishMsg", "🎉 Your wish is hanging on the tree! Only you can see it here — the owner opens it on 25 December.", true);
+  } catch (e) { setMsg("wishMsg", "Could not send your wish: " + e.message); }
+}
+
+/* ---------------- Owner: wishes open on 25 Dec ---------------- */
+function unlockDate() {
+  const now = new Date();
+  return new Date(now.getFullYear(), 11, 25, 0, 0, 0); // 25 December, local time
+}
+function wishesAreOpen() { return new Date() >= unlockDate(); }
+
+async function loadMyWishes() {
+  if (!currentUser) return [];
+  if (USE_FIREBASE) {
+    const { db } = await initFirebase();
+    const snap = await db.collection("trees").doc(currentUser.treeId)
+      .collection("wishes").orderBy("createdAt").get();
+    return snap.docs.map(d => d.data());
+  }
+  return localWishes(currentUser.treeId);
+}
+
+async function refreshMyWishes() {
+  const card = $("myWishesCard");
+  if (!currentUser) { card.classList.add("hidden"); return; }
+  card.classList.remove("hidden");
+  let wishes = [];
+  try { wishes = await loadMyWishes(); } catch (e) { /* keep empty */ }
+  renderWishOrnaments(wishes);
+  $("wishCountBig").textContent = wishes.length;
+  const countText = wishes.length === 0
+    ? "No wishes yet — share your tree link with your friends!"
+    : wishes.length + (wishes.length === 1 ? " wish is" : " wishes are") + " hanging on your tree 🎄";
+  if (wishesAreOpen()) {
+    $("wishesLocked").classList.add("hidden");
+    $("wishesOpen").classList.remove("hidden");
+    $("wishCountOpen").textContent = countText;
+    $("wishGrid").innerHTML = wishes.map(w =>
+      '<div class="wish"><b>' + escapeHtml(w.from) + '</b>' +
+      '<p style="margin-top:6px">' + escapeHtml(w.text) + "</p></div>").join("");
+  } else {
+    $("wishesLocked").classList.remove("hidden");
+    $("wishesOpen").classList.add("hidden");
+    $("wishCountLocked").textContent = countText;
+  }
+}
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function tickCountdown() {
+  const diff = unlockDate() - new Date();
+  if (diff <= 0) { $("countdown").textContent = "🎄 Merry Christmas! Your wishes are open."; return; }
+  const d = Math.floor(diff / 86400000), h = Math.floor(diff / 3600000) % 24,
+        m = Math.floor(diff / 60000) % 60, s = Math.floor(diff / 1000) % 60;
+  $("countdown").textContent = d + "d " + h + "h " + m + "m " + s + "s";
+}
+
+/* ---------------- UI wiring ---------------- */
+function buildSwatches(containerId, getColor, setColor) {
+  const box = $(containerId);
+  COLORS.forEach(color => {
+    const b = document.createElement("button");
+    b.className = "swatch" + (getColor() === color ? " selected" : "");
+    b.style.background = color; b.title = color; b.type = "button";
+    b.onclick = () => {
+      setColor(color);
+      box.querySelectorAll(".swatch").forEach(x => x.classList.remove("selected"));
+      b.classList.add("selected");
+    };
+    box.appendChild(b);
+  });
+}
+
+async function init() {
+  if (!USE_FIREBASE) $("demoBanner").classList.remove("hidden");
+  initScene();
+  buildSwatches("swatches", () => selectedColor, c => selectedColor = c);
+  buildSwatches("wishSwatches", () => wishColor, c => wishColor = c);
+
+  const params = new URLSearchParams(location.search);
+  viewingTreeId = params.get("tree");
+  viewingOwnerName = params.get("owner") || "";
+
+  if (viewingTreeId) {
+    // Friend view: show their tree + wish form, hide owner tools
+    $("friendBanner").classList.remove("hidden");
+    $("createYourTreeBtn").href = location.origin + location.pathname;
+    $("wishCard").classList.remove("hidden");
+    $("authCard").classList.add("hidden");
+    $("decorateCard").classList.add("hidden");
+    $("shareCard").classList.add("hidden");
+    $("myWishesCard").classList.add("hidden");
+    if (viewingOwnerName)
+      $("friendTitle").textContent = "🎄 Hang a wish on " + viewingOwnerName + "'s tree!";
+    const encoded = params.get("d");
+    if (encoded && decodeDesign(encoded)) {
+      design = { ...DEFAULT_DESIGN(), ...decodeDesign(encoded) };
+    } else if (USE_FIREBASE) {
+      try {
+        const { db } = await initFirebase();
+        const doc = await db.collection("trees").doc(viewingTreeId).get();
+        if (doc.exists) {
+          design = { ...DEFAULT_DESIGN(), ...doc.data().design };
+          $("friendTitle").textContent =
+            "🎄 Hang a wish on " + (doc.data().ownerName || "your friend") + "'s tree!";
+        }
+      } catch (e) { setMsg("wishMsg", "Could not load this tree: " + e.message); }
+    }
+    renderMyOwnWishes();
+  } else if (USE_FIREBASE) {
+    // Restore Firebase session if already logged in
+    try {
+      const { auth, db } = await initFirebase();
+      const user = await new Promise(res => {
+        const unsub = auth.onAuthStateChanged(u => { unsub(); res(u); });
+      });
+      if (user) {
+        const snap = await db.collection("trees").where("ownerUid", "==", user.uid).limit(1).get();
+        if (!snap.empty) {
+          const doc = snap.docs[0], data = doc.data();
+          currentUser = {
+            username: (user.email || "").split("@")[0],
+            displayName: data.ownerName, treeId: doc.id, uid: user.uid
+          };
+          design = { ...DEFAULT_DESIGN(), ...data.design };
+          afterLogin("Welcome back, " + data.ownerName + "! 🎄");
+        }
+      }
+    } catch (e) { /* stay logged out */ }
+  } else {
+    // Restore local session
+    const saved = LS.get("cwt_session", null);
+    const user = saved && localUsers()[saved];
+    if (user) {
+      currentUser = { username: user.username, displayName: user.displayName, treeId: user.treeId };
+      design = { ...DEFAULT_DESIGN(), ...(user.design || {}) };
+      afterLogin("Welcome back, " + user.displayName + "! 🎄");
+    }
+  }
+  $("treeName").value = design.treeName || "";
+  renderDesign();
+  tickCountdown(); setInterval(tickCountdown, 1000);
+  if (currentUser) refreshMyWishes();
+}
+
+$("signupBtn").onclick = signUp;
+$("loginBtn").onclick = logIn;
+$("logoutBtn").onclick = async () => {
+  LS.set("cwt_session", null);
+  if (USE_FIREBASE) { try { const { auth } = await initFirebase(); await auth.signOut(); } catch (e) {} }
+  location.href = location.pathname;
+};
+$("saveBtn").onclick = saveTree;
+$("sendWishBtn").onclick = sendWish;
+$("copyBtn").onclick = async () => {
+  if (!$("shareLink").value) return setMsg("shareMsg", "Save your tree first to get your link.");
+  try { await navigator.clipboard.writeText($("shareLink").value); }
+  catch (e) { $("shareLink").select(); document.execCommand("copy"); }
+  setMsg("shareMsg", "Link copied! Send it to your friends 🎄", true);
+};
+$("addOrnamentBtn").onclick = () => {
+  if (design.ornaments.length >= 90) return setMsg("decorateMsg", "Your tree is full of ornaments! 🎄");
+  design.ornaments.push(selectedColor); renderDesign();
+};
+$("removeOrnamentBtn").onclick = () => { design.ornaments.pop(); renderDesign(); };
+$("clearBtn").onclick = () => { design.ornaments = []; renderDesign(); };
+$("lightsBtn").onclick = () => { design.lights = !design.lights; renderDesign(); };
+$("garlandBtn").onclick = () => { design.garland = !design.garland; renderDesign(); };
+$("starBtn").onclick = () => { design.star = !design.star; renderDesign(); };
+$("snowBtn").onclick = () => { design.snow = !design.snow; renderDesign(); };
+$("giftsBtn").onclick = () => { design.gifts = !design.gifts; renderDesign(); };
+$("treeName").addEventListener("input", e => { design.treeName = e.target.value; renderDesign(); });
+$("spinBtn").onclick = () => {
+  autoSpin = !autoSpin;
+  $("spinBtn").textContent = autoSpin ? "⏸ Stop spinning" : "▶ Auto-spin";
+};
+$("zoomInBtn").onclick = () => camDist = Math.max(6.5, camDist - 1);
+$("zoomOutBtn").onclick = () => camDist = Math.min(16, camDist + 1);
+
+init();
+</script>
+</body>
+</html>
